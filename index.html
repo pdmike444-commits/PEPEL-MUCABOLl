@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pepel muca bol ponto liminal</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Courier New", monospace;
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+    /* [VERDE NO MAPA] -> Fundo Xadrez Roxo e Laranja Retro */
+    background-color: #24113a;
+    background-image: 
+      linear-gradient(45deg, #ff7900 25%, transparent 25%, transparent 75%, #ff7900 75%, #ff7900),
+      linear-gradient(45deg, #ff7900 25%, #24113a 25%, #24113a 75%, #ff7900 75%, #ff7900);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+    position: relative;
+  }
+
+  /* Efeito de linhas de monitor antigo CRT (Anos 2000) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
+    background-size: 100% 4px;
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  /* Container Principal do Layout */
+  .interface-container {
+    width: 100%;
+    max-width: 850px;
+    background: rgba(15, 5, 30, 0.95);
+    border: 6px double #ff7900;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    padding: 15px;
+  }
+
+  /* [ROSA NO MAPA] -> Bloco de Título e Autor */
+  .header-pink {
+    background: #ff00ff;
+    border: 3px solid #ffffff;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .header-pink h1 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    text-shadow: 2px 2px #000000;
+    letter-spacing: 1px;
+  }
+
+  .header-pink p {
+    color: #ffff00;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    text-shadow: 1px 1px #000000;
+  }
+
+  /* Bloco Superior Dividido (Amarelo e Vermelho) */
+  .main-block-group {
+    display: flex;
+    gap: 15px;
+    background: #ff0000; /* [VERMELHO NO MAPA] -> Painel de Texto de Fundo */
+    border: 4px solid #000000;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  /* [AMARELO NO MAPA] -> Segunda Imagem (Destaque) */
+  .image-yellow-box {
+    flex: 1;
+    background: #ffff00;
+    border: 3px solid #000000;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .image-yellow-box img {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    border: 2px solid #000000;
+    display: block;
+  }
+
+  /* Conteúdo Interno do Painel Vermelho */
+  .text-red-box {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #000000;
+    padding: 5px;
+  }
+
+  /* Grid de Imagens Inferiores (Laranja, Azul, Roxo, Ciano) */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .grid-item {
+    border: 4px solid #000000;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .grid-item img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: cover;
+    border: 2px solid #000000;
+  }
+
+  /* Cores correspondentes aos slots do rascunho */
+  .item-orange { background: #ff9900; } /* Imagem 3 */
+  .item-blue   { background: #0000ff; } /* Imagem 4 */
+  .item-purple { background: #7f00ff; } /* Imagem 5 */
+  .item-cyan   { background: #00ffff; } /* Imagem 6 */
+
+  /* Bloco de Fundo Geral do Site usando a Imagem 7 */
+  .background-showcase {
+    border: 4px dashed #ff7900;
+    padding: 10px;
+    text-align: center;
+    background: #110522;
+  }
+
+  .background-showcase img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border: 2px solid #ff7900;
+  }
+
+  .background-showcase span {
+    display: block;
+    font-size: 0.75rem;
+    color: #b89bed;
+    margin-top: 5px;
+    text-transform: uppercase;
+  }
+
+  /* Responsividade para telas menores */
+  @media (max-width: 650px) {
+    .main-block-group {
+      flex-direction: column;
+    }
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="interface-container">
+
+  <header class="header-pink">
+    <h1>pepel muca bol ponto liminal</h1>
+    <p>DESENVOLVEDOR ORIGINAL // ESTÉTICA RETRÔ ANOS 2000</p>
+  </header>
+
+  <section class="main-block-group">
+    <div class="image-yellow-box">
+      <img src="159 Sem Título_20260608145310.jpg" alt="159 Sem Título">
+    </div>
+    <div class="text-red-box">
+      <p>Eu sou o criador e o único desenvolvedor do projeto que já existe há 7 anos. bonnie pizza plaza.</p>
+    </div>
+  </section>
+
+  <section class="gallery-grid">
+    <div class="grid-item item-orange">
+      <img src="CAM1F1A.jpg" alt="CAM1F1A">
+    </div>
+
+    <div class="grid-item item-blue">
+      <img src="Sem título.jpg" alt="Sem título">
+    </div>
+
+    <div class="grid-item item-purple">
+      <img src="Semdfgdfgdsgdgdfgdgf título.jpg" alt="Sem título variante">
+    </div>
+
+    <div class="grid-item item-cyan">
+      <img src="WhatsApp Image 2026-05-19 at 10.28.04.jpeg" alt="Bom Tástico">
+    </div>
+  </section>
+
+  <footer class="background-showcase">
+    <img src="146 Sem Título_20260526233254.jpg" alt="Cenário Pepel Mucabol">
+    <span>Cenário do Sistema Ativo // Ambiente Liminal Anos 2000</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
